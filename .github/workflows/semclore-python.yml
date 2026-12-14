@@ -1,0 +1,41 @@
+name: Install and check Python grammar
+
+on:
+  push:
+    branches: [semclore-1.1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install the exact source archive
+        run: python -m pip install "tree-sitter==0.26.0" "tree-sitter-python @ https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz"
+      - name: Verify the installed parser and starred expression binding
+        shell: python
+        run: |
+          from importlib.metadata import version
+          from tree_sitter import Language, Parser
+          import tree_sitter_python
+
+          assert version("tree-sitter-python") == "0.25.0+semclore.1"
+          parser = Parser(Language(tree_sitter_python.language()))
+          for body in ("return a[*(x for x in xs)]", "a, *b = e, *[]", "return *[None] * 3, *xs"):
+              source = f"def f():\n    {body}\n".encode()
+              root = parser.parse(source).root_node
+              assert not root.has_error, body
+          statement = root.named_children[0].child_by_field_name("body").named_children[0]
+          splat = statement.named_children[0].named_children[0]
+          assert splat.type == "list_splat"
+          operand, = splat.named_children
+          assert operand.type == "binary_operator" and operand.text == b"[None] * 3"

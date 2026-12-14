@@ -136,6 +136,10 @@
         "named": true
       },
       {
+        "type": "list_splat",
+        "named": true
+      },
+      {
         "type": "named_expression",
         "named": true
       },
@@ -286,10 +290,6 @@
         "named": true
       },
       {
-        "type": "list_splat",
-        "named": true
-      },
-      {
         "type": "none",
         "named": true
       },
@@ -371,10 +371,6 @@
         },
         {
           "type": "keyword_argument",
-          "named": true
-        },
-        {
-          "type": "list_splat",
           "named": true
         },
         {
@@ -2250,10 +2246,6 @@
           "named": true
         },
         {
-          "type": "list_splat",
-          "named": true
-        },
-        {
           "type": "parenthesized_list_splat",
           "named": true
         },
@@ -2322,19 +2314,7 @@
       "required": true,
       "types": [
         {
-          "type": "attribute",
-          "named": true
-        },
-        {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "subscript",
           "named": true
         }
       ]
@@ -2544,10 +2524,6 @@
           "named": true
         },
         {
-          "type": "list_splat",
-          "named": true
-        },
-        {
           "type": "parenthesized_expression",
           "named": true
         },
@@ -2706,10 +2682,6 @@
       "types": [
         {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "list_splat",
           "named": true
         },
         {
@@ -2918,10 +2890,6 @@
       "types": [
         {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "list_splat",
           "named": true
         },
         {
